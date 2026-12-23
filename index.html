@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>¿Es IA o no es IA?</title>
+<meta name="claude:search" content="Juego corto para romper el hielo en una charla sobre inteligencia artificial. El público vota en el chat si cada situación cotidiana usa IA y el expositor revela la respuesta.">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:#27236b;--card:#fff;--ink:#151a33;--on:#fff;--yellow:#ffc81e;--red:#d9262f;--green:#137a45}
+*{box-sizing:border-box;margin:0}
+html,body{min-height:100%}
+body{background:var(--bg);color:var(--on);font-family:Montserrat,Arial,sans-serif;font-weight:500;display:flex;justify-content:center;align-items:center;min-height:100vh;padding:16px;text-align:center}
+main{width:100%;max-width:900px}
+h1{font-size:clamp(2rem,6vw,3.6rem);font-weight:800;margin-bottom:16px}
+p{font-size:clamp(1.05rem,2.6vw,1.5rem);line-height:1.5;margin:12px 0}
+.card{background:var(--card);color:var(--ink);border-radius:24px;border-bottom:12px solid var(--yellow);padding:32px 20px;margin:16px 0}
+.icon{font-size:clamp(4rem,14vw,7rem)}
+.card p{font-weight:800;font-size:clamp(1.3rem,3.6vw,2.1rem)}
+button{font:800 clamp(1.1rem,3vw,1.5rem) Montserrat,Arial,sans-serif;border:0;border-radius:14px;padding:16px 28px;margin:8px;cursor:pointer;background:var(--yellow);color:var(--ink)}
+button:focus-visible{outline:4px solid #fff;outline-offset:3px}
+.si{background:var(--green);color:#fff}.no{background:var(--red);color:#fff}
+.res{font-weight:800;color:var(--yellow)}
+body{background:radial-gradient(circle at 0 0,#d9262f 0 90px,transparent 91px),radial-gradient(circle at 100% 100%,#ffc81e 0 160px,transparent 161px),var(--bg);overflow-x:hidden}
+.bar{height:12px;background:#ffffff33;border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--yellow)}
+.pet{font-size:clamp(3.5rem,12vw,6rem);display:inline-block;animation:salto 1.2s ease-in-out infinite}
+.card{animation:entra .5s cubic-bezier(.2,1.4,.4,1);box-shadow:0 18px 40px #0005}
+.icon{animation:mece 2s ease-in-out infinite;font-size:clamp(3rem,10vw,5rem)}
+button{box-shadow:0 6px 0 #0006;transition:transform .12s}button:hover{transform:translateY(-3px)}button:active{transform:translateY(4px);box-shadow:none}
+.conf{position:fixed;top:-50px;font-size:2rem;pointer-events:none;animation:cae 2.4s linear forwards}
+@keyframes salto{50%{transform:translateY(-18px) rotate(6deg)}}
+@keyframes mece{25%{transform:rotate(-7deg)}75%{transform:rotate(7deg)}}
+@keyframes entra{from{transform:scale(.6);opacity:0}}
+@keyframes cae{to{transform:translateY(110vh) rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.conf{display:none}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+const Q=[
+["📸","Tu celular se desbloquea al reconocer tu cara.",true,"Aprendió los rasgos de tu rostro para reconocerte."],
+["🧮","Usas la calculadora para sumar las ventas del día.",false,"Sigue reglas fijas: siempre hace la misma operación."],
+["⌨️","El teclado te sugiere la siguiente palabra al escribir.",true,"Predice lo que probablemente vas a escribir."],
+["⏰","La alarma suena a las 5 de la mañana.",false,"Solo cumple la hora que tú programaste."],
+["▶️","YouTube te recomienda videos parecidos a los que ves.",true,"Aprende de tus gustos para proponerte contenido."],
+["🔦","Enciendes la linterna del celular.",false,"Es un interruptor: prende y apaga."],
+["📧","Tu correo manda solo los mensajes sospechosos a “spam”.",true,"Aprendió a reconocer mensajes engañosos."]];
+let i=0,ok=0;
+const app=document.getElementById('app');
+function gato(k,c){const e=c=='susto'?'🙀':'😺';return `<div class="pet">${e}</div>`}
+function fiesta(){for(let n=0;n<24;n++){const e=document.createElement('span');e.className='conf';e.textContent=['😺','🙀','⭐','🎉'][n%4];e.style.left=Math.random()*95+'vw';e.style.animationDelay=Math.random()*.6+'s';document.body.append(e);setTimeout(()=>e.remove(),3200)}}
+function inicio(){i=0;ok=0;app.innerHTML=`${gato(0)}<h1>¿Es IA o no es IA?</h1><p>Escriban en el chat:<br><b>1</b> si creen que es inteligencia artificial<br><b>2</b> si creen que no lo es</p><button onclick="preg()">Empezar</button>`}
+function preg(){const q=Q[i];app.innerHTML=`<p>Situación ${i+1} de ${Q.length}</p><div class="bar"><i style="width:${(i+1)/Q.length*100}%"></i></div>${gato(i)}<div class="card"><div class="icon">${q[0]}</div><p>${q[1]}</p></div><p>¿Qué dice la mayoría del chat?</p><button class="si" onclick="rev(true)">1. Es IA</button><button class="no" onclick="rev(false)">2. No es IA</button>`}
+function rev(v){const q=Q[i],a=v===q[2];if(a){ok++;fiesta()}app.innerHTML=`${gato(i,a?'feliz':'susto')}<h1 class="res">${a?'¡Acertaron!':'¡Casi!'}</h1><div class="card"><div class="icon">${q[0]}</div><p>${q[2]?'Sí es IA':'No es IA'}</p><p>${q[3]}</p></div><button onclick="sig()">${i<Q.length-1?'Siguiente':'Ver resultado'}</button>`}
+function sig(){i++;i<Q.length?preg():fin()}
+function fin(){fiesta();app.innerHTML=`${gato(4,'feliz')}<h1>${ok} de ${Q.length} aciertos</h1><p>La IA ya está en su día a día.</p><p class="res">Hoy vamos a aprender a usarla a favor de su negocio.</p><button onclick="inicio()">Jugar otra vez</button>`}
+inicio();
+</script>
+</body>
+</html>
